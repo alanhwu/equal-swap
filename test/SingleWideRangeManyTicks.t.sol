@@ -34,7 +34,8 @@ contract SingleWideRangeManyTicksTest is EqualSwapHarness {
         uint256 amountOutPerScale =
             SqrtPriceMath.getAmount1Delta(sqrtLowerX96, sqrtStartX96, uint128(LIQUIDITY_SCALE), false);
 
-        liquidityAmount = FullMath.mulDiv(_swapperInitialToken0Amount(), LIQUIDITY_SCALE, grossInputPerScale + amountOutPerScale);
+        liquidityAmount =
+            FullMath.mulDiv(_swapperInitialToken0Amount(), LIQUIDITY_SCALE, grossInputPerScale + amountOutPerScale);
         // Bias slightly upward so the equal point sits just inside the final segment instead of
         // exhausting the only position and dropping to the absolute price floor.
         liquidityAmount = FullMath.mulDivRoundingUp(liquidityAmount, 1001, 1000);

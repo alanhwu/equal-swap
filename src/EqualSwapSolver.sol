@@ -79,8 +79,9 @@ library EqualSwapSolver {
             uint256 segmentTotal = segmentGrossInput + segmentOutput;
 
             if (state.remainingTarget <= segmentTotal) {
-                state.amountIn +=
-                    _solveFinalSegment(state.remainingTarget, state.sqrtPriceX96, state.liquidity, state.feePips, segmentGrossInput);
+                state.amountIn += _solveFinalSegment(
+                    state.remainingTarget, state.sqrtPriceX96, state.liquidity, state.feePips, segmentGrossInput
+                );
                 break;
             }
 
@@ -106,7 +107,8 @@ library EqualSwapSolver {
         AnalyticState memory state
     ) private view returns (AnalyticResult memory result) {
         while (true) {
-            (int24 tickNext, int128 liquidityNet) = _nextInitializedTickToRight(manager, poolId, state.tick, tickSpacing);
+            (int24 tickNext, int128 liquidityNet) =
+                _nextInitializedTickToRight(manager, poolId, state.tick, tickSpacing);
             uint160 sqrtPriceNextX96 = TickMath.getSqrtPriceAtTick(tickNext);
             uint256 segmentGrossInput =
                 _grossInputToReachPriceOneForZero(state.sqrtPriceX96, sqrtPriceNextX96, state.liquidity, state.feePips);
@@ -208,7 +210,8 @@ library EqualSwapSolver {
     ) private pure returns (uint256 grossInput) {
         grossInput = _estimateFinalSegmentInput(remainingTarget, sqrtPriceX96, liquidity, feePips);
         if (grossInput > maxGrossInput) grossInput = maxGrossInput;
-        grossInput = _refineFinalSegmentInput(remainingTarget, sqrtPriceX96, liquidity, feePips, grossInput, maxGrossInput);
+        grossInput =
+            _refineFinalSegmentInput(remainingTarget, sqrtPriceX96, liquidity, feePips, grossInput, maxGrossInput);
     }
 
     function _solveFinalSegmentOneForZero(
@@ -220,8 +223,9 @@ library EqualSwapSolver {
     ) private pure returns (uint256 grossInput) {
         grossInput = _estimateFinalSegmentInputOneForZero(remainingTarget, sqrtPriceX96, liquidity, feePips);
         if (grossInput > maxGrossInput) grossInput = maxGrossInput;
-        grossInput =
-            _refineFinalSegmentInputOneForZero(remainingTarget, sqrtPriceX96, liquidity, feePips, grossInput, maxGrossInput);
+        grossInput = _refineFinalSegmentInputOneForZero(
+            remainingTarget, sqrtPriceX96, liquidity, feePips, grossInput, maxGrossInput
+        );
     }
 
     function _estimateFinalSegmentInput(
@@ -233,8 +237,8 @@ library EqualSwapSolver {
         uint256 feeComplement = MAX_FEE_PIPS - feePips;
         uint256 reserve0 = FullMath.mulDiv(uint256(liquidity), FixedPoint96.Q96, sqrtPriceX96);
         uint256 reserve1 = FullMath.mulDiv(uint256(liquidity), sqrtPriceX96, FixedPoint96.Q96);
-        int256 bSigned =
-            int256(MAX_FEE_PIPS * reserve0) + int256(feeComplement * reserve1) - int256(feeComplement * remainingTarget);
+        int256 bSigned = int256(MAX_FEE_PIPS * reserve0) + int256(feeComplement * reserve1)
+            - int256(feeComplement * remainingTarget);
         uint256 bAbs = bSigned < 0 ? uint256(-bSigned) : uint256(bSigned);
         uint256 discriminant = bAbs * bAbs + (4 * feeComplement * MAX_FEE_PIPS * remainingTarget * reserve0);
         uint256 sqrtDiscriminant = Math.sqrt(discriminant);
@@ -252,8 +256,8 @@ library EqualSwapSolver {
         uint256 feeComplement = MAX_FEE_PIPS - feePips;
         uint256 reserve0 = FullMath.mulDiv(uint256(liquidity), FixedPoint96.Q96, sqrtPriceX96);
         uint256 reserve1 = FullMath.mulDiv(uint256(liquidity), sqrtPriceX96, FixedPoint96.Q96);
-        int256 bSigned =
-            int256(MAX_FEE_PIPS * reserve1) + int256(feeComplement * reserve0) - int256(feeComplement * remainingTarget);
+        int256 bSigned = int256(MAX_FEE_PIPS * reserve1) + int256(feeComplement * reserve0)
+            - int256(feeComplement * remainingTarget);
         uint256 bAbs = bSigned < 0 ? uint256(-bSigned) : uint256(bSigned);
         uint256 discriminant = bAbs * bAbs + (4 * feeComplement * MAX_FEE_PIPS * remainingTarget * reserve1);
         uint256 sqrtDiscriminant = Math.sqrt(discriminant);

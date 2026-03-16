@@ -72,11 +72,7 @@ contract EqualSwapOneForZeroTest is Test {
         tokenB.approve(address(swapRouter), type(uint256).max);
 
         key = PoolKey({
-            currency0: currency0,
-            currency1: currency1,
-            fee: FEE,
-            tickSpacing: TICK_SPACING,
-            hooks: IHooks(address(0))
+            currency0: currency0, currency1: currency1, fee: FEE, tickSpacing: TICK_SPACING, hooks: IHooks(address(0))
         });
 
         manager.initialize(key, STARTING_PRICE);
@@ -99,7 +95,8 @@ contract EqualSwapOneForZeroTest is Test {
         EqualSwapSolver.AnalyticResult memory result =
             EqualSwapSolver.findEqualSwapAmountAnalytic(manager, key, startingAmount, false);
 
-        (uint256 analyticOut, uint160 analyticSqrtPriceAfter, int24 analyticTickAfter) = _simulateSwap(result.amountIn, false);
+        (uint256 analyticOut, uint160 analyticSqrtPriceAfter, int24 analyticTickAfter) =
+            _simulateSwap(result.amountIn, false);
         uint256 remaining1 = startingAmount - result.amountIn;
         uint256 residual = _absDiff(remaining1, analyticOut);
 
@@ -118,10 +115,7 @@ contract EqualSwapOneForZeroTest is Test {
         modifyLiquidityRouter.modifyLiquidity(
             key,
             IPoolManager.ModifyLiquidityParams({
-                tickLower: tickLower,
-                tickUpper: tickUpper,
-                liquidityDelta: int256(liquidityAmount),
-                salt: bytes32(0)
+                tickLower: tickLower, tickUpper: tickUpper, liquidityDelta: int256(liquidityAmount), salt: bytes32(0)
             }),
             bytes("")
         );

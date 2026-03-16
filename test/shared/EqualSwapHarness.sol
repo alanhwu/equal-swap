@@ -111,10 +111,7 @@ abstract contract EqualSwapHarness is Test, ISwapSimulator {
         modifyLiquidityRouter.modifyLiquidity(
             key,
             IPoolManager.ModifyLiquidityParams({
-                tickLower: tickLower,
-                tickUpper: tickUpper,
-                liquidityDelta: int256(liquidityAmount),
-                salt: bytes32(0)
+                tickLower: tickLower, tickUpper: tickUpper, liquidityDelta: int256(liquidityAmount), salt: bytes32(0)
             }),
             bytes("")
         );
@@ -145,7 +142,8 @@ abstract contract EqualSwapHarness is Test, ISwapSimulator {
     }
 
     function findEqualSwapAmountAnalytic(uint256 amountA) public view returns (uint256 amountIn) {
-        EqualSwapSolver.AnalyticResult memory result = EqualSwapSolver.findEqualSwapAmountAnalytic(manager, key, amountA);
+        EqualSwapSolver.AnalyticResult memory result =
+            EqualSwapSolver.findEqualSwapAmountAnalytic(manager, key, amountA);
         amountIn = result.amountIn;
     }
 
@@ -154,7 +152,8 @@ abstract contract EqualSwapHarness is Test, ISwapSimulator {
         view
         returns (uint256 amountIn, uint256 ticksCrossed, uint256 gasUsed)
     {
-        EqualSwapSolver.AnalyticResult memory result = EqualSwapSolver.findEqualSwapAmountAnalytic(manager, key, amountA);
+        EqualSwapSolver.AnalyticResult memory result =
+            EqualSwapSolver.findEqualSwapAmountAnalytic(manager, key, amountA);
         return (result.amountIn, result.ticksCrossed, result.gasUsed);
     }
 
@@ -243,7 +242,9 @@ abstract contract EqualSwapHarness is Test, ISwapSimulator {
         assertApproxEqRel(remainingA, amountOut, 0.0001e18);
         assertApproxEqRel(token0BalanceAfter, token1BalanceAfter, 0.0001e18);
 
-        _logBinarySearchExecution(startingAmount, swapAmount, remainingA, amountOut, sqrtPriceAfter, tickAfter, iterations, benchmarkGasUsed);
+        _logBinarySearchExecution(
+            startingAmount, swapAmount, remainingA, amountOut, sqrtPriceAfter, tickAfter, iterations, benchmarkGasUsed
+        );
     }
 
     function _assertWalletEqualAfterSwap(uint256 swapAmount, uint256 expectedRemaining) internal {

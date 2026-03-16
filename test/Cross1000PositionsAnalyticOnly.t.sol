@@ -44,7 +44,8 @@ contract Cross1000PositionsAnalyticOnlyTest is EqualSwapHarness {
             extrasContributionPerScale += _contributionToLowerBound(lower, LIQUIDITY_SCALE);
         }
 
-        uint256 totalContributionPerScale = baseContributionPerScale + (extrasContributionPerScale / EXTRA_WEIGHT_DIVISOR);
+        uint256 totalContributionPerScale =
+            baseContributionPerScale + (extrasContributionPerScale / EXTRA_WEIGHT_DIVISOR);
         baseLiquidity = FullMath.mulDiv(_swapperInitialToken0Amount(), LIQUIDITY_SCALE, totalContributionPerScale);
         // Bias slightly upward to keep the equal point just inside the last active segment.
         baseLiquidity = FullMath.mulDivRoundingUp(baseLiquidity, 1001, 1000);
@@ -82,7 +83,9 @@ contract Cross1000PositionsAnalyticOnlyTest is EqualSwapHarness {
             console2.log("Analytic sqrtPriceX96 after:", analyticSqrtPriceAfter);
             console2.log("Analytic tick after:", analyticTickAfter);
 
-            assertLe(analyticTickAfter, LOWER_TICK + TICK_SPACING + 5, "equal-swap should land near the target lower tick");
+            assertLe(
+                analyticTickAfter, LOWER_TICK + TICK_SPACING + 5, "equal-swap should land near the target lower tick"
+            );
         }
 
         {
@@ -91,14 +94,9 @@ contract Cross1000PositionsAnalyticOnlyTest is EqualSwapHarness {
         }
     }
 
-    function _logBinarySearchExecution(
-        uint256,
-        uint256,
-        uint256,
-        uint256,
-        uint160,
-        int24,
-        uint256,
-        uint256
-    ) internal pure override {}
+    function _logBinarySearchExecution(uint256, uint256, uint256, uint256, uint160, int24, uint256, uint256)
+        internal
+        pure
+        override
+    {}
 }

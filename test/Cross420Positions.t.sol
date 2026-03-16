@@ -44,7 +44,8 @@ contract Cross420PositionsTest is EqualSwapHarness {
             extrasContributionPerScale += _contributionToLowerBound(lower, LIQUIDITY_SCALE);
         }
 
-        uint256 totalContributionPerScale = baseContributionPerScale + (extrasContributionPerScale / EXTRA_WEIGHT_DIVISOR);
+        uint256 totalContributionPerScale =
+            baseContributionPerScale + (extrasContributionPerScale / EXTRA_WEIGHT_DIVISOR);
         baseLiquidity = FullMath.mulDiv(_swapperInitialToken0Amount(), LIQUIDITY_SCALE, totalContributionPerScale);
         // Bias slightly upward to keep the equal point just inside the last active segment.
         baseLiquidity = FullMath.mulDivRoundingUp(baseLiquidity, 1001, 1000);
@@ -65,7 +66,8 @@ contract Cross420PositionsTest is EqualSwapHarness {
         uint256 startingAmount = token0BalanceBefore;
         assertEq(token1BalanceBefore, 0, "swapper wallet should begin with only token0");
 
-        (uint256 swapAmount, uint256 iterations, uint256 benchmarkGasUsed) = findEqualSwapAmountBenchmark(startingAmount);
+        (uint256 swapAmount, uint256 iterations, uint256 benchmarkGasUsed) =
+            findEqualSwapAmountBenchmark(startingAmount);
         uint256 remainingA = startingAmount - swapAmount;
         _assertBinarySearchExecution(startingAmount, swapAmount, remainingA, iterations, benchmarkGasUsed);
     }
@@ -98,7 +100,9 @@ contract Cross420PositionsTest is EqualSwapHarness {
             console2.log("Analytic sqrtPriceX96 after:", analyticSqrtPriceAfter);
             console2.log("Analytic tick after:", analyticTickAfter);
 
-            assertLe(analyticResidual, binaryResidual + 2, "analytic solver should stay within 2 wei of binary residual");
+            assertLe(
+                analyticResidual, binaryResidual + 2, "analytic solver should stay within 2 wei of binary residual"
+            );
             assertLt(analyticGasUsed, binaryGasUsed, "analytic solver should beat binary-search gas");
             assertLe(analyticTickAfter, LOWER_TICK + TICK_SPACING, "equal-swap should land near the target lower tick");
         }

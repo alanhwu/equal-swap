@@ -27,8 +27,7 @@ contract EqualSwapTest is EqualSwapHarness {
         uint256 startingAmount = token0BalanceBefore;
         assertEq(token1BalanceBefore, 0, "swapper wallet should begin with only token0");
 
-        (uint256 swapAmount, uint256 iterations,) =
-            findEqualSwapAmountWithStats(startingAmount);
+        (uint256 swapAmount, uint256 iterations,) = findEqualSwapAmountWithStats(startingAmount);
         (uint256 benchmarkSwapAmount, uint256 benchmarkIterations, uint256 benchmarkGasUsed) =
             findEqualSwapAmountBenchmark(startingAmount);
 

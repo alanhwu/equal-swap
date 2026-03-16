@@ -48,7 +48,8 @@ contract Cross2000PositionsAnalyticOnlyTest is EqualSwapHarness {
             extrasContributionPerScale += _contributionToLowerBound(lower, LIQUIDITY_SCALE);
         }
 
-        uint256 totalContributionPerScale = baseContributionPerScale + (extrasContributionPerScale / EXTRA_WEIGHT_DIVISOR);
+        uint256 totalContributionPerScale =
+            baseContributionPerScale + (extrasContributionPerScale / EXTRA_WEIGHT_DIVISOR);
         baseLiquidity = FullMath.mulDiv(_swapperInitialToken0Amount(), LIQUIDITY_SCALE, totalContributionPerScale);
         // Apply a tiny upward bias to stay in the stable region while probing the maximum depth.
         baseLiquidity = FullMath.mulDivRoundingUp(baseLiquidity, 1000005, 1000000);
@@ -103,14 +104,9 @@ contract Cross2000PositionsAnalyticOnlyTest is EqualSwapHarness {
         }
     }
 
-    function _logBinarySearchExecution(
-        uint256,
-        uint256,
-        uint256,
-        uint256,
-        uint160,
-        int24,
-        uint256,
-        uint256
-    ) internal pure override {}
+    function _logBinarySearchExecution(uint256, uint256, uint256, uint256, uint160, int24, uint256, uint256)
+        internal
+        pure
+        override
+    {}
 }

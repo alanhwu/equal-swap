@@ -1,6 +1,6 @@
 ## Equal Swap
 
-This repo benchmarks an analytic "equal swap" solver against a binary-search baseline on top of Uniswap v4 math and pool state. The target problem is: start with only `token0`, swap some amount of it, and finish with approximately equal wallet balances of `token0` and `token1`.
+This repo implements an analytic "equal swap" solver on top of Uniswap v4 math and pool state. The target problem is: start with only `token0`, swap some amount of it, and finish with approximately equal wallet balances of `token0` and `token1`.
 
 ## Test Scenarios
 
@@ -13,6 +13,12 @@ The `test/` folder contains scenario-style benchmarks with different liquidity f
 - `test/Cross420Positions.t.sol`: high-water-mark binary-vs-analytic comparison for dense lower-tick crossings
 - `test/Cross1000PositionsAnalyticOnly.t.sol`: analytic-only dense lower-bound stress test
 - `test/Cross2000PositionsAnalyticOnly.t.sol`: analytic-only `30`-tick-spacing stress test
+
+## About The Binary Search Path
+
+`test/BinarySearchBenchmark.sol` is a brute-force correctness oracle, not the production algorithmic target.
+
+Each midpoint in the search simulates a full swap through the pool, so in many-tick scenarios it repeatedly replays the whole route. It is useful for validating the analytic answer and illustrating how bad repeated full-path simulation becomes, but it is not meant to be a realistic onchain strategy for the large tail moves we care about.
 
 ## Prediction-Market Range Notes
 

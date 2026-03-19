@@ -7,6 +7,11 @@ interface ISwapSimulator {
         returns (uint256 amountOut, uint160 sqrtPriceAfter, int24 tickAfter);
 }
 
+/// @notice Brute-force equal-swap search used as a correctness oracle in tests.
+/// @dev This is intentionally expensive in many-tick scenarios because every midpoint
+///      evaluation simulates a full swap path through the pool. It is useful for
+///      validation and illustrative comparison, but not meant to represent the
+///      production algorithmic target for EqualSwap.
 library BinarySearchBenchmark {
     struct Result {
         uint256 amountIn;

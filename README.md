@@ -35,9 +35,12 @@ The one-off `test/Cross2000PositionsAnalyticOnly.t.sol` scenario uses:
 
 - pool tick spacing `30`
 - `2000` distinct lower bounds
-- a sweep from about price `99.064407` (`YES = 99.064407%`, `NO = 0.935593%`) down toward price `0.009974` (`YES = 0.9974%`, `NO = 99.0026%`)
-- corresponding ticks from `START_TICK = 45960` down to `LOWER_TICK = -46080`
-- at `30` spacing, that range contains `3069` initializable ticks inclusive, or `3068` lower-bound crossings from the start tick down to the lower bound
+- a theoretical target of `YES = 99.000000%` / `NO = 1.000000%` down to `YES = 1.000000%` / `NO = 99.000000%`
+- raw target ticks of about `+45953.496` down to `-45953.496`
+- nearest `30`-spaced ticks of `+45960` and `-45960`, which imply `YES = 99.000644%` / `NO = 0.999356%` and `YES = 0.999356%` / `NO = 99.000644%`
+- the current stress test intentionally pushes slightly past that lower bound by using `START_TICK = 45960` and `LOWER_TICK = -46080`
+- those actual stress-test bounds imply AMM price ratios `99.064407` and `0.009974`, or `YES = 99.000644%` / `NO = 0.999356%` down to `YES = 0.987554%` / `NO = 99.012446%`
+- at `30` spacing, the nearest aligned `99% -> 1%` range contains `3065` initializable ticks inclusive, or `3064` lower-bound crossings from start to lower bound
 
 Observed result:
 
@@ -49,6 +52,8 @@ Observed result:
 This means roughly `2000` lower-bound crossings are feasible inside a `30m` gas-limit block, but only with limited headroom.
 
 ## Spacing Guidance
+
+The probability-style interpretation below assumes a complementary YES/NO pool, where `YES + NO = 1` and the AMM price ratio is read as `YES / NO`.
 
 For a YES/NO market, if the YES token is priced at probability `p`, the AMM price ratio is `p / (1 - p)`. That means:
 
@@ -77,6 +82,8 @@ Using the observed `Cross2000` result as a rough budget, a `30m` block can suppo
 ### Market Granularity By Spacing
 
 Each initialized tick changes the AMM price ratio by a factor of `1.0001^tickSpacing`. Smaller spacing gives more price precision but creates more ticks to traverse in the worst case.
+
+More generally, this is one of the ways an AMM differs from a traditional order book: prices live on a discrete tick grid, so the market will not always quote an exact "cent" price like `50.000%` or `99.000%` unless that value happens to land on an initialized tick.
 
 The table below shows the approximate one-tick change in YES price at different parts of the market:
 
